@@ -1,0 +1,8 @@
+streamlit
+moviepy
+playwright
+openai
+elevenlabs
+python-dotenv
+requests
+pandas
