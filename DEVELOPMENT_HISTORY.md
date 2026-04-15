@@ -44,9 +44,24 @@
     3. **가시성 무시:** 애니메이션 중인 숨겨진 요소도 강제로 찾아내는 `attached` 상태 감지.
     4. **JavaScript 강제 클릭:** 투명한 레이어나 팝업의 방해를 무시하고 비공개 설정 버튼을 직접 트리거.
 
+### Phase 4: Pexels API 연동 및 영상 엔진 고도화
+- **`scripts/pexels_downloader.py` 연동 완료:** 
+  - `.env`에 Pexels API 키 등록 및 자동화 모듈 활성화.
+  - `app.py` 대시보드에 검색 키워드 입력 및 자동 다운로드 옵션 추가.
+- **`scripts/video_engine.py` 가독성 개선:**
+  - 자막 뒤에 반투명 검은색 배경(Shadow Box) 추가.
+  - 자막 위치를 화면 하단 중앙(인스타그램/틱톡 감성)으로 조정하여 시각적 안정감 확보.
+
+### Phase 5: 버전 관리 및 개발 환경 고도화
+- **Git & GitHub 연동:** 로컬 Git 저장소 초기화 및 원격 저장소(`shinta0809/YouTube_Shorts_Automation`)로 첫 번째 소스 코드 푸시 완료.
+- **보안 유지:** `.gitignore`를 통해 API 키(`.env`) 및 개인 브라우저 세션 등 민감한 정보 커밋 제외.
+- **Plan Mode 활성화:** Gemini CLI의 실험적 기능인 "Plan Mode"를 프로젝트 설정(`.gemini/settings.json`)에 적용하여 더욱 안전한 구조적 개발 워크플로우 구축.
+
 ## 4. 현재 파일 구조
 ```text
 D:\shinta\YouTube_Shorts_Automation
+├── .gemini/
+│   └── settings.json    (Plan Mode 설정)
 ├── assets/
 │   ├── backgrounds/ (배경 영상 소스)
 │   └── fonts/       (Pretendard 폰트)
@@ -66,7 +81,7 @@ D:\shinta\YouTube_Shorts_Automation
 ```
 
 ## 5. 향후 과제 (Roadmap)
-1. **영상 퀄리티 고도화:** 배경 음악(BGM) 자동 믹싱 및 자막 애니메이션(Fade-in 등) 추가.
-2. **배경 영상 자동화:** Pexels API 연동 활성화 및 키워드 기반 자동 매칭.
+1. **영상 퀄리티 고도화:** 배경 음악(BGM) 자동 믹싱 및 나레이션 시 볼륨 자동 조절(Ducking) 기능 추가.
+2. **자막 애니메이션:** Fade-in, 단어별 하이라이트 등 동적 자막 효과 적용.
 3. **스케줄링:** 특정 시간에 자동으로 생성 및 업로드를 수행하는 배치 시스템 구축.
 4. **모니터링:** 텔레그램 봇을 통한 작업 완료 및 에러 실시간 알림 연동.

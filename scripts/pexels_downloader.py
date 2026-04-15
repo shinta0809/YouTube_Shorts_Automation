@@ -52,6 +52,25 @@ class PexelsDownloader:
 
         return saved_paths
 
+    def search_scene_backgrounds(self, queries, fallback_path=None):
+        """씬별 검색어를 순회하며 각 씬용 세로 영상을 내려받습니다."""
+        scene_paths = []
+        for index, query in enumerate(queries, start=1):
+            search_query = (query or "").strip()
+            if not search_query:
+                scene_paths.append(fallback_path)
+                continue
+
+            try:
+                downloads = self.search_and_download(search_query, count=1)
+                if downloads:
+                    scene_paths.append(downloads[0])
+                else:
+                    scene_paths.append(fallback_path)
+            except Exception:
+                scene_paths.append(fallback_path)
+        return scene_paths
+
 if __name__ == "__main__":
     # 테스트 코드
     downloader = PexelsDownloader()
